@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/notes/lucene-index"],
+      "env": {},
+      "permissions": {
+        "read": ["/home/me/notes/lucene-index"],
+        "write": ["/home/me/notes/lucene-index/drafts"],
+        "allowlist": ["/home/me/notes/lucene-index"]
+      }
+    },
+    "web-fetcher": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-fetch"],
+      "env": {
+        "FETCH_API_KEY": "${FETCH_API_KEY}"
+      },
+      "network": true,
+      "permissions": {
+        "write": [],
+        "allowlist": ["fetch_cache"]
+      }
+    }
+  }
+}

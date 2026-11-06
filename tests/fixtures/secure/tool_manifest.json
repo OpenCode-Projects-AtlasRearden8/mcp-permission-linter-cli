@@ -1,0 +1,19 @@
+{
+  "name": "local-notes-pack",
+  "tools": [
+    {
+      "name": "notes-indexer",
+      "scopes": ["fs:read:/home/me/notes", "fs:write:/home/me/notes/outbox"],
+      "permissions": {
+        "allowlist": ["/home/me/notes"]
+      }
+    },
+    {
+      "name": "draft-publisher",
+      "permissions": {
+        "write": ["/home/me/notes/outbox"],
+        "allowlist": ["/home/me/notes/outbox"]
+      }
+    }
+  ]
+}

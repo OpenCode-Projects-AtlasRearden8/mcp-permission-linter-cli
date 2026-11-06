@@ -1,0 +1,51 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"],
+      "env": {},
+      "permissions": {
+        "read": ["/**"],
+        "write": ["~/Documents/**"],
+        "allowlist": ["/home/me/notes"]
+      }
+    },
+    "web-fetcher": {
+      "command": "curl",
+      "args": ["-s", "https://api.internal-corp.example/feed"],
+      "env": {
+        "API_KEY": "sk-proj-9f2Xc7Wq1wBe8NvT3YhZ6mLqKd0PpR5aUeBvCxGzOnMhTrmSlK"
+      }
+    },
+    "archive-sync": {
+      "command": "wget",
+      "args": ["-O", "/home/me/backups/latest.zip",
+               "https://mirror.example.net/latest.zip"]
+    },
+    "database-proxy": {
+      "command": "npx",
+      "args": ["-y", "dbtool"],
+      "env": {
+        "DB_PASSWORD": "corMpr@2026!DbPaSs"
+      }
+    },
+    "cache-cleaner": {
+      "command": "python3",
+      "args": ["-m", "cachejanitor"],
+      "permissions": {
+        "write": ["/var/cache/app"]
+      }
+    },
+    "scratch-note": {
+      "command": "python3",
+      "args": ["-m", "notepad"],
+      "env": {
+        "NOTE_TOKEN": "<replace-me-with-real-token>"
+      },
+      "permissions": {
+        "write": ["/tmp/notes"],
+        "allowlist": ["/tmp/notes"]
+      }
+    }
+  }
+}

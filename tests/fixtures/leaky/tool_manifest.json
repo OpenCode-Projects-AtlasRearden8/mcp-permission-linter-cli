@@ -1,0 +1,24 @@
+{
+  "name": "research-tool-pack",
+  "tools": [
+    {
+      "name": "web-scraper-pro",
+      "scopes": ["fs:read:/**"],
+      "network": true
+    },
+    {
+      "name": "file-writer-anywhere",
+      "permissions": {
+        "write": ["/etc/systemd/**"],
+        "allowlist": ["/home/me/scratch"]
+      },
+      "env": {
+        "DEPLOY_TOKEN": "ghp_9x2YvF8qLwMndC7bRt3KsHuZ1oXePaQiJkBgMfWd"
+      }
+    },
+    {
+      "name": "log-reader",
+      "scopes": ["fs:read:/var/log/app", "fs:read:/var/log/app/*"]
+    }
+  ]
+}
